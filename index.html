@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>디딤 — 취준의 매일을 한 칸씩</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{
+  --ink:#1B2A4A;
+  --ink-2:#22335A;
+  --paper:#F7F5F0;
+  --lime:#B8E62D;
+  --amber:#F2A65A;
+  --slate:#6B7A99;
+  --line:rgba(247,245,240,.12);
+  --card:#233559;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Pretendard",sans-serif;
+  background:var(--ink);
+  color:var(--paper);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+.display{font-family:"Space Grotesk",sans-serif;letter-spacing:-.02em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+a{color:inherit;text-decoration:none}
+
+/* ---------- NAV ---------- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  backdrop-filter:blur(14px);
+  background:rgba(27,42,74,.72);
+  border-bottom:1px solid var(--line);
+}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{font-family:"Space Grotesk";font-weight:700;font-size:1.5rem;display:flex;align-items:center;gap:9px}
+.logo-mark{width:26px;height:26px;display:block}
+.nav-links{display:flex;gap:30px;align-items:center;font-size:.94rem;color:#C4CDDE}
+.nav-links a{transition:color .2s}
+.nav-links a:hover{color:var(--lime)}
+.nav-cta{background:var(--lime);color:var(--ink);padding:9px 20px;border-radius:100px;font-weight:600;transition:transform .18s}
+.nav-cta:hover{transform:translateY(-2px)}
+.menu-btn{display:none;background:none;border:none;color:var(--paper);cursor:pointer}
+@media(max-width:820px){.nav-links{display:none}.menu-btn{display:block}}
+
+/* ---------- HERO ---------- */
+.hero{padding:150px 0 90px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:"Space Grotesk";font-size:.8rem;font-weight:500;
+  text-transform:uppercase;letter-spacing:.14em;
+  color:var(--lime);margin-bottom:22px;
+}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--lime)}
+.hero h1{font-size:clamp(2.6rem,5.4vw,4.1rem);font-weight:700;line-height:1.06;margin-bottom:24px}
+.hero h1 .hl{color:var(--lime);position:relative}
+.hero p.lead{font-size:1.18rem;color:#BAC4D6;max-width:460px;margin-bottom:36px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn-primary{background:var(--lime);color:var(--ink);padding:15px 30px;border-radius:100px;font-weight:600;font-size:1.02rem;transition:transform .18s,box-shadow .18s;box-shadow:0 8px 24px rgba(184,230,45,.24)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(184,230,45,.34)}
+.btn-ghost{border:1px solid var(--line);padding:15px 28px;border-radius:100px;font-weight:500;transition:border-color .2s,background .2s}
+.btn-ghost:hover{border-color:var(--slate);background:rgba(247,245,240,.04)}
+.hero-stats{display:flex;gap:34px;margin-top:44px}
+.stat .n{font-family:"Space Grotesk";font-size:1.9rem;font-weight:700;color:var(--paper)}
+.stat .l{font-size:.85rem;color:var(--slate)}
+
+/* ---------- STAIR SIGNATURE ---------- */
+.stair-panel{position:relative;height:440px}
+.stair{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;gap:0}
+.step{
+  position:relative;width:74px;border-radius:10px 10px 0 0;
+  background:var(--card);border:1px solid var(--line);border-bottom:none;
+  display:flex;align-items:flex-start;justify-content:center;
+  transition:transform .3s;
+}
+.step:hover{transform:translateY(-6px)}
+.step .badge{
+  position:absolute;top:-16px;width:34px;height:34px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+  border:2px solid var(--ink);
+}
+.step.on{background:linear-gradient(180deg,rgba(184,230,45,.18),rgba(184,230,45,.02))}
+.step.on .badge{background:var(--lime);color:var(--ink)}
+.step .badge.mut{background:var(--card);color:var(--slate);border-color:var(--line)}
+.step-label{position:absolute;bottom:12px;font-size:.7rem;color:var(--slate);white-space:nowrap;font-family:"Space Grotesk"}
+.flag{position:absolute;top:-52px;left:50%;transform:translateX(-50%);text-align:center}
+.flag .emoji{font-size:1.6rem}
+
+/* ---------- TRUST BAR ---------- */
+.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;margin-top:20px}
+.trust-in{display:flex;align-items:center;gap:36px;flex-wrap:wrap;justify-content:center;color:var(--slate);font-size:.9rem}
+.trust-in b{color:var(--paper);font-family:"Space Grotesk"}
+
+/* ---------- SECTION SHELL ---------- */
+section.blk{padding:96px 0}
+.sec-head{max-width:640px;margin-bottom:56px}
+.sec-tag{font-family:"Space Grotesk";font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-weight:500}
+.sec-head h2{font-size:clamp(2rem,3.6vw,2.9rem);font-weight:700;margin:14px 0 16px;line-height:1.1}
+.sec-head p{color:#B0BBCE;font-size:1.08rem}
+
+/* ---------- FEATURE 1: LEARN ---------- */
+.learn{background:var(--ink-2)}
+.learn-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.track{position:relative;padding-left:20px}
+.track::before{content:"";position:absolute;left:33px;top:22px;bottom:22px;width:3px;background:var(--line);border-radius:2px}
+.track-fill{position:absolute;left:33px;top:22px;width:3px;background:var(--lime);border-radius:2px;height:0;transition:height 1s ease}
+.node{display:flex;gap:20px;align-items:center;padding:10px 0;position:relative;z-index:2}
+.node-dot{
+  width:52px;height:52px;flex-shrink:0;border-radius:50%;
+  background:var(--card);border:2px solid var(--line);
+  display:flex;align-items:center;justify-content:center;font-size:1.4rem;
+  transition:all .4s;
+}
+.node.active .node-dot{background:var(--lime);border-color:var(--lime);box-shadow:0 0 0 6px rgba(184,230,45,.14)}
+.node-txt .t{font-weight:600;font-size:1.05rem}
+.node-txt .d{font-size:.88rem;color:var(--slate)}
+.node .xp{margin-left:auto;font-family:"Space Grotesk";font-size:.82rem;color:var(--amber);font-weight:500}
+
+.skill-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;transition:transform .2s,border-color .2s}
+.skill:hover{transform:translateY(-4px);border-color:var(--lime)}
+.skill .ic{font-size:1.7rem;margin-bottom:12px}
+.skill .st{font-weight:600;margin-bottom:4px}
+.skill .sd{font-size:.82rem;color:var(--slate)}
+.skill .bar{height:6px;background:var(--ink);border-radius:4px;margin-top:14px;overflow:hidden}
+.skill .bar span{display:block;height:100%;background:linear-gradient(90deg,var(--lime),var(--amber));border-radius:4px}
+
+/* ---------- FEATURE 2: BRIEF/TREND ---------- */
+.brief-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.brief-card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .2s}
+.brief-card:hover{transform:translateY(-5px)}
+.brief-top{padding:22px 22px 0;display:flex;justify-content:space-between;align-items:center}
+.chip{font-size:.72rem;font-family:"Space Grotesk";text-transform:uppercase;letter-spacing:.08em;padding:5px 12px;border-radius:100px;font-weight:500}
+.chip.q{background:rgba(242,166,90,.16);color:var(--amber)}
+.chip.t{background:rgba(184,230,45,.16);color:var(--lime)}
+.chip.n{background:rgba(107,122,153,.24);color:#B0BBCE}
+.brief-card .date{font-size:.78rem;color:var(--slate)}
+.brief-body{padding:16px 22px 24px}
+.brief-body h3{font-size:1.12rem;font-weight:600;margin-bottom:10px;line-height:1.35}
+.brief-body p{font-size:.9rem;color:#AEB8CB}
+.brief-body .more{display:inline-block;margin-top:16px;font-size:.85rem;color:var(--lime);font-weight:500}
+
+/* ---------- FEATURE 3: STUDY MATCH ---------- */
+.study{background:var(--ink-2)}
+.study-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .2s,border-color .2s;position:relative}
+.grp:hover{transform:translateY(-5px);border-color:var(--amber)}
+.grp-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+.grp .field{font-family:"Space Grotesk";font-size:.72rem;letter-spacing:.06em;color:var(--amber);text-transform:uppercase;font-weight:500}
+.grp h3{font-size:1.16rem;font-weight:600;margin:6px 0 10px}
+.grp .desc{font-size:.87rem;color:#AEB8CB;margin-bottom:18px;min-height:38px}
+.grp-meta{display:flex;gap:16px;font-size:.8rem;color:var(--slate);margin-bottom:18px}
+.grp-meta b{color:var(--paper);font-family:"Space Grotesk"}
+.avatars{display:flex;margin-bottom:16px}
+.avatars span{width:30px;height:30px;border-radius:50%;border:2px solid var(--card);margin-left:-8px;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:600;color:var(--ink)}
+.avatars span:first-child{margin-left:0}
+.grp .join{width:100%;text-align:center;padding:11px;border-radius:100px;background:rgba(247,245,240,.06);border:1px solid var(--line);font-weight:500;font-size:.9rem;transition:background .2s;cursor:pointer}
+.grp .join:hover{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.grp.full .join{opacity:.5;cursor:not-allowed}
+.grp .badge-tag{position:absolute;top:20px;right:20px}
+
+/* ---------- FEATURE 4: MARKET ---------- */
+.market-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .2s}
+.prod:hover{transform:translateY(-5px)}
+.prod-cover{height:130px;display:flex;align-items:flex-end;padding:16px;position:relative}
+.prod-cover .pass{position:absolute;top:14px;left:14px;background:var(--ink);color:var(--lime);font-size:.72rem;font-family:"Space Grotesk";padding:5px 11px;border-radius:100px;font-weight:600;display:flex;align-items:center;gap:5px}
+.prod-cover .co{font-family:"Space Grotesk";font-weight:700;font-size:1.05rem;color:var(--ink)}
+.prod-info{padding:18px}
+.prod-info h3{font-size:1rem;font-weight:600;margin-bottom:6px;line-height:1.35}
+.prod-info .by{font-size:.82rem;color:var(--slate);margin-bottom:14px}
+.prod-foot{display:flex;justify-content:space-between;align-items:center}
+.prod-foot .price{font-family:"Space Grotesk";font-weight:700;font-size:1.2rem;color:var(--lime)}
+.prod-foot .rate{font-size:.82rem;color:var(--amber)}
+
+/* ---------- CTA BAND ---------- */
+.cta-band{padding:110px 0;text-align:center;position:relative}
+.cta-band h2{font-size:clamp(2.2rem,4.5vw,3.4rem);font-weight:700;margin-bottom:18px;line-height:1.1}
+.cta-band p{color:#B0BBCE;font-size:1.15rem;margin-bottom:36px;max-width:520px;margin-left:auto;margin-right:auto}
+
+/* ---------- FOOTER ---------- */
+footer{border-top:1px solid var(--line);padding:56px 0 40px}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:30px;margin-bottom:44px}
+.foot-brand p{color:var(--slate);font-size:.9rem;margin-top:14px;max-width:280px}
+.foot-col h4{font-family:"Space Grotesk";font-size:.82rem;text-transform:uppercase;letter-spacing:.1em;color:var(--slate);margin-bottom:16px}
+.foot-col a{display:block;font-size:.92rem;color:#B0BBCE;margin-bottom:10px;transition:color .2s}
+.foot-col a:hover{color:var(--lime)}
+.foot-bot{border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;font-size:.84rem;color:var(--slate);flex-wrap:wrap;gap:12px}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.reveal.show{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .hero-grid,.learn-grid{grid-template-columns:1fr}
+  .stair-panel{height:340px;order:-1}
+  .brief-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .hero-stats{gap:22px}
+  .stat .n{font-size:1.5rem}
+  .step{width:56px}
+  .foot-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a href="#" class="logo display">
+      <svg class="logo-mark" viewBox="0 0 26 26" fill="none">
+        <rect x="1" y="18" width="7" height="7" rx="1.5" fill="#B8E62D"/>
+        <rect x="9.5" y="11" width="7" height="14" rx="1.5" fill="#F2A65A"/>
+        <rect x="18" y="4" width="7" height="21" rx="1.5" fill="#F7F5F0"/>
+      </svg>
+      디딤
+    </a>
+    <div class="nav-links">
+      <a href="#learn">학습</a>
+      <a href="#brief">브리핑</a>
+      <a href="#study">스터디</a>
+      <a href="#market">마켓</a>
+      <a href="app.html" class="nav-cta">시작하기</a>
+    </div>
+    <button class="menu-btn" aria-label="메뉴">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">취업 준비의 새로운 습관</span>
+      <h1 class="display">매일 한 칸씩,<br><span class="hl">디딤</span>돌을 밟다</h1>
+      <p class="lead">인적성·영어·IT·시사 상식을 게임처럼 매일. 예상 질문과 최신 트렌드는 정기 브리핑으로. 스터디 매칭부터 합격생 콘텐츠까지, 취준의 모든 단계를 한 곳에서.</p>
+      <div class="hero-actions">
+        <a href="app.html" class="btn-primary">무료로 시작하기</a>
+        <a href="#learn" class="btn-ghost">둘러보기</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="n display">120K+</div><div class="l">함께하는 취준생</div></div>
+        <div class="stat"><div class="n display">4,800+</div><div class="l">합격생 콘텐츠</div></div>
+        <div class="stat"><div class="n display">매일</div><div class="l">새 문제 · 브리핑</div></div>
+      </div>
+    </div>
+
+    <!-- SIGNATURE: STAIR -->
+    <div class="stair-panel">
+      <div class="stair" id="stair"></div>
+    </div>
+  </div>
+
+  <div class="wrap trust">
+    <div class="trust-in">
+      <span>이런 목표를 밟고 있어요</span>
+      <span><b>대기업 공채</b></span>
+      <span><b>금융권</b></span>
+      <span><b>IT 개발</b></span>
+      <span><b>공기업 NCS</b></span>
+      <span><b>외국계</b></span>
+    </div>
+  </div>
+</header>
+
+<!-- FEATURE 1: LEARN -->
+<section class="blk learn" id="learn">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Daily Learning</span>
+      <h2>실력은 벼락치기가 아니라<br>매일의 누적입니다</h2>
+      <p>필요한 역량을 짧은 데일리 퀘스트로 쪼갰어요. 하루 10분, 스트릭을 이어가며 자연스럽게 취준 기본기를 완성하세요.</p>
+    </div>
+    <div class="learn-grid">
+      <div class="track reveal" id="track">
+        <div class="track-fill" id="trackFill"></div>
+        <div class="node active"><div class="node-dot">🧠</div><div class="node-txt"><div class="t">인적성 — 언어추리</div><div class="d">오늘의 5문제</div></div><div class="xp">+50 XP</div></div>
+        <div class="node"><div class="node-dot">🔤</div><div class="node-txt"><div class="t">영어 — 비즈니스 어휘</div><div class="d">복습 3 · 신규 7</div></div><div class="xp">+40 XP</div></div>
+        <div class="node"><div class="node-dot">💾</div><div class="node-txt"><div class="t">IT 지식 — 자료구조</div><div class="d">개념 카드 + 퀴즈</div></div><div class="xp">+60 XP</div></div>
+        <div class="node"><div class="node-dot">📰</div><div class="node-txt"><div class="t">시사 상식 — 오늘의 경제</div><div class="d">핵심 3줄 요약</div></div><div class="xp">+30 XP</div></div>
+      </div>
+      <div class="skill-cards reveal">
+        <div class="skill">
+          <div class="ic">🧠</div><div class="st">인적성</div><div class="sd">언어·수리·추리·시각</div>
+          <div class="bar"><span style="width:72%"></span></div>
+        </div>
+        <div class="skill">
+          <div class="ic">🔤</div><div class="st">영어</div><div class="sd">TOEIC·회화·독해</div>
+          <div class="bar"><span style="width:58%"></span></div>
+        </div>
+        <div class="skill">
+          <div class="ic">💾</div><div class="st">IT 지식</div><div class="sd">CS·코딩테스트·DB</div>
+          <div class="bar"><span style="width:45%"></span></div>
+        </div>
+        <div class="skill">
+          <div class="ic">📰</div><div class="st">시사 상식</div><div class="sd">경제·사회·산업</div>
+          <div class="bar"><span style="width:80%"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE 2: BRIEF -->
+<section class="blk" id="brief">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Weekly Briefing</span>
+      <h2>면접장에서 막히지 않도록</h2>
+      <p>업계별 예상 질문과 답변 방향, 놓치면 안 될 최신 트렌드를 에디터가 정기적으로 정리해 전달합니다.</p>
+    </div>
+    <div class="brief-grid">
+      <article class="brief-card reveal">
+        <div class="brief-top"><span class="chip q">예상 질문</span><span class="date">8월 3주</span></div>
+        <div class="brief-body">
+          <h3>"우리 회사의 최근 이슈를 알고 있나요?"</h3>
+          <p>기업 분석형 질문에 답하는 3단 구조 — 사실 → 내 해석 → 지원 동기 연결. 실제 답변 예시와 흔한 감점 포인트를 정리했어요.</p>
+          <a href="#" class="more">답변 방향 보기 →</a>
+        </div>
+      </article>
+      <article class="brief-card reveal">
+        <div class="brief-top"><span class="chip t">트렌드</span><span class="date">8월 3주</span></div>
+        <div class="brief-body">
+          <h3>온디바이스 AI, 채용 시장을 어떻게 바꾸나</h3>
+          <p>IT·전자 직군 지원자라면 알아야 할 이번 분기 핵심 키워드. 면접에서 자연스럽게 녹여낼 문장까지 함께 제안합니다.</p>
+          <a href="#" class="more">브리핑 읽기 →</a>
+        </div>
+      </article>
+      <article class="brief-card reveal">
+        <div class="brief-top"><span class="chip n">직무 인사이트</span><span class="date">8월 3주</span></div>
+        <div class="brief-body">
+          <h3>마케팅 직무, 이번 하반기 채용 흐름</h3>
+          <p>퍼포먼스에서 브랜드로 무게추가 옮겨가는 중. 어떤 경험을 강조해야 서류에서 살아남는지 데이터로 짚었습니다.</p>
+          <a href="#" class="more">인사이트 보기 →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE 3: STUDY -->
+<section class="blk study" id="study">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Study Match</span>
+      <h2>혼자보다 함께, 분야별 스터디</h2>
+      <p>목표 직무와 준비 단계가 맞는 사람들과 매칭. 인원이 채워지면 바로 스터디룸이 열립니다.</p>
+    </div>
+    <div class="study-grid" id="studyGrid"></div>
+  </div>
+</section>
+
+<!-- FEATURE 4: MARKET -->
+<section class="blk" id="market">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Pass Market</span>
+      <h2>합격생이 만든, 진짜 통한 자료</h2>
+      <p>실제 합격생이 직접 제작한 후기·학습 자료·템플릿을 만나보세요. 검증된 경험이 다음 합격을 만듭니다.</p>
+    </div>
+    <div class="market-grid" id="marketGrid"></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band">
+  <div class="wrap">
+    <span class="eyebrow" style="justify-content:center">지금, 첫 칸부터</span>
+    <h2 class="display">오늘의 디딤돌을<br>밟을 시간이에요</h2>
+    <p>매일 10분, 취준이 습관이 되는 가장 쉬운 방법. 지금 무료로 시작하세요.</p>
+    <a href="app.html" class="btn-primary">무료로 시작하기</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#" class="logo display">
+          <svg class="logo-mark" viewBox="0 0 26 26" fill="none">
+            <rect x="1" y="18" width="7" height="7" rx="1.5" fill="#B8E62D"/>
+            <rect x="9.5" y="11" width="7" height="14" rx="1.5" fill="#F2A65A"/>
+            <rect x="18" y="4" width="7" height="21" rx="1.5" fill="#F7F5F0"/>
+          </svg>
+          디딤
+        </a>
+        <p>취준생의 매일을 응원하는 학습 · 커뮤니티 플랫폼. 한 칸씩 밟아 원하는 곳에 닿을 때까지.</p>
+      </div>
+      <div class="foot-col">
+        <h4>학습</h4>
+        <a href="#learn">데일리 퀘스트</a>
+        <a href="#learn">역량별 코스</a>
+        <a href="#brief">주간 브리핑</a>
+      </div>
+      <div class="foot-col">
+        <h4>커뮤니티</h4>
+        <a href="#study">스터디 매칭</a>
+        <a href="#market">패스 마켓</a>
+        <a href="#">합격 후기</a>
+      </div>
+      <div class="foot-col">
+        <h4>디딤</h4>
+        <a href="#">서비스 소개</a>
+        <a href="#">이용약관</a>
+        <a href="#">고객센터</a>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 디딤 (Didim). All rights reserved.</span>
+      <span>취업 준비, 함께 밟아요.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ---- Signature stair build ----
+const steps=[
+  {h:70,em:"🧠",lb:"인적성",on:true},
+  {h:120,em:"🔤",lb:"영어",on:true},
+  {h:170,em:"💾",lb:"IT",on:true},
+  {h:220,em:"📰",lb:"시사",on:false},
+  {h:270,em:"🎯",lb:"목표",on:false},
+];
+const stair=document.getElementById('stair');
+steps.forEach((s,i)=>{
+  const d=document.createElement('div');
+  d.className='step'+(s.on?' on':'');
+  d.style.height=s.h+'px';
+  const badge = s.on
+    ? `<div class="badge">${s.em}</div>`
+    : `<div class="badge mut">${s.em}</div>`;
+  const flag = i===steps.length-1 ? `<div class="flag"><div class="emoji">🚩</div></div>` : '';
+  d.innerHTML=badge+flag+`<div class="step-label">${s.lb}</div>`;
+  d.style.opacity=0;d.style.transform='translateY(20px)';
+  stair.appendChild(d);
+  setTimeout(()=>{d.style.transition='opacity .5s,transform .5s';d.style.opacity=1;d.style.transform='none';},200+i*140);
+});
+
+// ---- Study groups ----
+const colors=['#B8E62D','#F2A65A','#8AB4F8','#F28FB2','#7DE0C4','#C79BF0'];
+const groups=[
+  {field:'대기업 공채',name:'삼성 GSAT 4주 완성',desc:'매일 오전 모의고사 인증, 오답 공유',mem:5,cap:6,days:'주 5회 · 오전'},
+  {field:'IT 개발',name:'코딩테스트 알고리즘',desc:'백준 골드 목표, 주 3문제 리뷰',mem:4,cap:6,days:'주 3회 · 저녁'},
+  {field:'금융권',name:'은행 논술 & 시사',desc:'경제 이슈 토론 + 첨삭 스터디',mem:6,cap:6,days:'주 2회 · 주말'},
+  {field:'외국계',name:'영어 인터뷰 실전',desc:'화상으로 진행하는 모의 면접',mem:3,cap:5,days:'주 2회 · 저녁'},
+  {field:'공기업',name:'NCS 직업기초 정복',desc:'모듈형 문제 함께 풀고 정리',mem:4,cap:6,days:'주 4회 · 오전'},
+  {field:'마케팅',name:'포트폴리오 크리틱',desc:'서로의 포폴 피드백 & 트렌드 공유',mem:5,cap:6,days:'주 1회 · 주말'},
+];
+const sg=document.getElementById('studyGrid');
+groups.forEach(g=>{
+  const full=g.mem>=g.cap;
+  let av='';
+  for(let i=0;i<g.mem;i++){av+=`<span style="background:${colors[i%colors.length]}">${String.fromCharCode(65+i)}</span>`}
+  const el=document.createElement('div');
+  el.className='grp'+(full?' full':'');
+  el.innerHTML=`
+    <div class="grp-head"><div><div class="field">${g.field}</div><h3>${g.name}</h3></div>
+      <span class="chip ${full?'n':'t'} badge-tag">${full?'모집완료':'모집중'}</span></div>
+    <div class="desc">${g.desc}</div>
+    <div class="grp-meta"><span>👥 <b>${g.mem}/${g.cap}</b>명</span><span>📅 ${g.days}</span></div>
+    <div class="avatars">${av}</div>
+    <div class="join">${full?'대기 신청':'참여 신청하기'}</div>`;
+  sg.appendChild(el);
+});
+
+// ---- Market ----
+const covers=[
+  ['#B8E62D','#8fd400'],['#F2A65A','#e07f2e'],['#8AB4F8','#5a8ee0'],
+  ['#F28FB2','#e05f8a'],['#7DE0C4','#3fc4a0'],['#C79BF0','#a06fe0'],
+];
+const products=[
+  {co:'네이버',title:'개발 직군 최종 합격 회고 + 코테 복기',by:'백엔드 합격 · 준호',price:'12,000',rate:'★ 4.9'},
+  {co:'현대차',title:'생산관리 직무 자소서 전 문항 첨삭본',by:'생산관리 합격 · 서연',price:'9,900',rate:'★ 4.8'},
+  {co:'KB국민',title:'은행 필기 시사 요약 노트 (3개월)',by:'금융권 합격 · 민재',price:'15,000',rate:'★ 5.0'},
+  {co:'CJ',title:'마케팅 포트폴리오 템플릿 & 실물',by:'브랜드마케팅 · 지우',price:'19,000',rate:'★ 4.9'},
+  {co:'LG전자',title:'인적성 오답 유형 총정리 PDF',by:'H/W 개발 합격 · 태민',price:'7,000',rate:'★ 4.7'},
+  {co:'카카오',title:'PM 직무 면접 예상질문 100선',by:'서비스기획 · 하늘',price:'13,500',rate:'★ 4.9'},
+];
+const mg=document.getElementById('marketGrid');
+products.forEach((p,i)=>{
+  const c=covers[i%covers.length];
+  const el=document.createElement('div');
+  el.className='prod';
+  el.innerHTML=`
+    <div class="prod-cover" style="background:linear-gradient(135deg,${c[0]},${c[1]})">
+      <span class="pass">✓ 합격 인증</span>
+      <span class="co">${p.co}</span>
+    </div>
+    <div class="prod-info">
+      <h3>${p.title}</h3>
+      <div class="by">${p.by}</div>
+      <div class="prod-foot"><span class="price">₩${p.price}</span><span class="rate">${p.rate}</span></div>
+    </div>`;
+  mg.appendChild(el);
+});
+
+// ---- Scroll reveal ----
+const io=new IntersectionObserver((es)=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');
+    if(e.target.id==='track'){document.getElementById('trackFill').style.height='calc(100% - 44px)'}
+    io.unobserve(e.target)}});
+},{threshold:.2});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
